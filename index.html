@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decision Wheel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="edit-wrap">
+    <button type="button" id="edit-btn" class="edit-btn" aria-label="Edit title and description">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+      </svg>
+    </button>
+    <span class="edit-tooltip">Edit title and<br>description</span>
+  </div>
+
+  <header class="header">
+    <h1>Decision Wheel</h1>
+  </header>
+
+  <main class="layout">
+    <!-- Big wheel in the center -->
+    <section class="wheel-section">
+      <div class="title-block">
+          <h2 id="wheel-title" class="wheel-title">Decision Wheel</h2>
+          <p id="wheel-description" class="wheel-description hidden"></p>
+        </div>
+      <div class="wheel-wrap" id="wheel-wrap">
+        <div class="pointer" id="pointer"></div>
+        <canvas id="wheel"></canvas>
+        <div id="spin-hint" class="spin-hint hidden">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <path id="arc-top" d="M 32,108 A 68,68 0 0,1 168,108" fill="none"/>
+              <path id="arc-bottom" d="M 168,92 A 68,68 0 0,1 32,92" fill="none"/>
+            </defs>
+            <text class="hint-top">
+              <textPath href="#arc-top" startOffset="50%" text-anchor="middle">Click to spin</textPath>
+            </text>
+            <text class="hint-bottom">
+              <textPath href="#arc-bottom" startOffset="50%" text-anchor="middle">or press ctrl+enter</textPath>
+            </text>
+          </svg>
+        </div>
+      </div>
+      <p id="winner" class="winner"></p>
+    </section>
+    <aside class="sidebar">
+      <div class="tabs">
+        <button class="tab active" data-tab="entries">Entries</button>
+        <button class="tab" data-tab="results">Results</button>
+      </div>
+
+      <div id="entries-panel" class="panel">
+        <div class="toolbar">
+          <button id="shuffle-btn" type="button">Shuffle</button>
+          <button id="sort-btn" type="button">Sort</button>
+        </div>
+        <textarea id="entries" placeholder="Type or paste names here, one per line..."></textarea>
+        <p id="error" class="error"></p>
+      </div>
+
+      <div id="results-panel" class="panel hidden">
+        <ul id="results-list"></ul>
+        <p id="no-results" class="hint">No spins yet.</p>
+      </div>
+    </aside>
+  </main>
+
+  <canvas id="confetti"></canvas>
+
+  <!-- Edit title & description modal -->
+  <div id="edit-modal" class="modal hidden">
+    <div class="modal-box">
+      <h3>Edit title and description</h3>
+      <label for="modal-title">Title</label>
+      <input type="text" id="modal-title" placeholder="Wheel title">
+      <label for="modal-description">Description</label>
+      <textarea id="modal-description" placeholder="Optional description..." rows="3"></textarea>
+      <div class="modal-btns">
+        <button type="button" id="save-edit" class="btn-save">Save</button>
+        <button type="button" id="cancel-edit" class="btn-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
